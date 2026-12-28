@@ -1,11 +1,11 @@
 const exercises = {
   "a1": {
-    "name": "Chin-ups",
-    "en": "Chin-up",
+    "name": "Pull-ups",
+    "en": "Pull-up",
     "time": "3–6 min.",
     "dose": "3 × 3–5 · 90–120 sek.",
-    "cue": "Brug elastik eller maskine med underhåndsgreb. Start med strakte albuer, træk hagen over stangen uden kip og sænk kontrolleret.",
-    "alt": "Brug nedtræk, eller lav enarmsroning, hvis begge stationer er optaget.",
+    "cue": "Tag overhåndsgreb lidt bredere end skuldrene med håndfladerne væk fra dig. Brug elastik eller maskine efter behov. Start med strakte albuer, træk hagen over stangen uden kip og sænk kontrolleret.",
+    "alt": "Brug nedtræk med overhåndsgreb, eller lav enarmsroning, hvis begge stationer er optaget.",
     "home": "Enarmsroning med håndvægt. Støt hånden på bænken og træk albuen mod hoften. Hold 1 sek. i toppen.",
     "local": [
       "Enarmsroning",
@@ -51,10 +51,10 @@ const exercises = {
   },
   "a6": {
     "name": "Nedtræk",
-    "en": "Underhand lat pulldown",
+    "en": "Overhand lat pulldown",
     "time": "3–5 min.",
     "dose": "2 × 6–10 · 75 sek.",
-    "cue": "Træk stangen mod øverste del af brystet, og lad armene strække roligt ud.",
+    "cue": "Tag overhåndsgreb. Træk stangen mod øverste del af brystet, og lad armene strække roligt ud.",
     "alt": "Tag nedtræk som første øvelse ved kablet. Er den optaget, kan du lave enarmsroning ved bænken i stedet.",
     "home": "Enarmsroning med håndvægt og støtte på bænk. Træk kontrolleret uden at rotere overkroppen.",
     "local": [
@@ -122,12 +122,12 @@ const exercises = {
     ]
   },
   "b2": {
-    "name": "Chin-ups",
-    "en": "Assisted chin-up",
+    "name": "Pull-ups",
+    "en": "Pull-up",
     "time": "3–5 min.",
     "dose": "2 × 4–6 · 90 sek.",
-    "cue": "Brug nok hjælp til at holde 2–3 gentagelser i reserve. Sænk dig på cirka 2 sek. Hold skuldrene væk fra ørerne under trækket.",
-    "alt": "Lav nedtræk med underhåndsgreb sammen med face pulls eller enarmsroning, når du tager håndvægtene frem.",
+    "cue": "Brug overhåndsgreb med håndfladerne væk fra dig. Tilpas hjælpen, så du har 2–3 gentagelser i reserve. Sænk dig på cirka 2 sek. Hold skuldrene væk fra ørerne under trækket.",
+    "alt": "Lav nedtræk med overhåndsgreb sammen med face pulls eller enarmsroning, når du tager håndvægtene frem.",
     "home": "Enarmsroning med håndvægt og støtte på bænk. Træk kontrolleret uden at rotere overkroppen.",
     "local": [
       "Enarmsroning",
@@ -189,7 +189,7 @@ const exercises = {
     "en": "Dumbbell hammer curl",
     "time": "3–4 min.",
     "dose": "2 × 8–10 · 60 sek.",
-    "cue": "Hold tommelfingrene opad og albuerne ved kroppen. Bøj og stræk albuerne uden at svinge. Placér øvelsen efter chin-ups.",
+    "cue": "Hold tommelfingrene opad og albuerne ved kroppen. Bøj og stræk albuerne uden at svinge. Placér øvelsen efter pull-ups.",
     "alt": "Vil du bruge reb til curls, så tag dem ved kablet lige efter face pulls. Ellers kan du bruge én håndvægt og skifte arm.",
     "home": "Brug to håndvægte, eller træn én arm ad gangen, hvis du kun har én ledig."
   },

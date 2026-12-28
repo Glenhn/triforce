@@ -5,7 +5,7 @@ const icons={
  home:'M3 10l9-7 9 7v11h-7v-7h-4v7H3z',gym:'M2 9v6M5 6v12M8 8v8M16 8v8M19 6v12M22 9v6M8 12h8',
  calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M7 14h2m4 0h3m-9 3h2',
  flag:'M5 22V3m0 1q4-3 8 0t8 0v10q-4 3-8 0t-8 0',
- chin:'M2 4h20M6 4v7l6 4 6-4V4M12 15v6M10 9a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+ pullUps:'M2 4h20M6 4v7l6 4 6-4V4M12 15v6M10 9a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
  clock:'M12 3a9 9 0 1 0 .01 0M12 7v5l3 2',
  list:'M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1',
  more:'M3 6h18M3 12h18M3 18h18',
@@ -29,7 +29,7 @@ const titlebar=(t,a='home')=>'<header class="sub">'+iconBtn(a,'left','Tilbage')+
 const current=()=>workout(S);
 const chosen=()=>current().filter(c=>c.active);
 function bottom(){
- return '<nav aria-label="Hovedmenu"><div>'+[['home','gym','Træning'],['season','calendar','Sæson'],['chin','chin','Chin-ups'],['more','more','Mere']].map(([page,icon,label])=>action(page,ico(icon)+label,'','aria-current="'+(page===S.mode?'page':'false')+'"')).join('')+'</div></nav>';
+ return '<nav aria-label="Hovedmenu"><div>'+[['home','gym','Træning'],['season','calendar','Sæson'],['pullUps','pullUps','Pull-ups'],['more','more','Mere']].map(([page,icon,label])=>action(page,ico(icon)+label,'','aria-current="'+(page===S.mode?'page':'false')+'"')).join('')+'</div></nav>';
 }
 function nextRace(){
  const [when,name]=races.find(r=>r[0]>=today())||races[1];
@@ -95,11 +95,11 @@ function season(){
  phases.map(([a,b,name,description],i)=>'<section class="panel '+(phase(S.w)===i?'focus':'')+'"><div class="eyebrow">Fase '+pad(i+1)+' · '+formatDate(dateAt(a))+' – '+formatDate(dateAt(b,6))+'</div><h2>'+name+'</h2><p>'+description+'</p><div class="weeks">'+weekPills(a,b)+'</div></section>').join('')+
  '<h3>HYROX · 26. marts</h3><p>1 km løb → 1.000 m roning. Hold pause under holdkammeratens løb og farmers carry. Derefter 1 km løb → 100 m lunges med 20 kg sandsæk på begge skuldre. Stræk knæ og hofter helt, og undgå mellemtrin.</p><h3>IRONMAN · 22. august</h3><p>Følg din træners plan for svømning, cykling og løb. Sidste uge er fri fra styrketræning.</p></main>'+bottom();
 }
-function chin(){
- return titlebar('Chin-ups')+'<main><div class="eyebrow">Mål · 10 sammenhængende</div><h1>Chin-ups</h1><p>Vælg det antal rene gentagelser, du kan tage nu. Valget ændrer de foreslåede sæt i centeret, indtil appen lukkes.</p>'+
+function pullUps(){
+ return titlebar('Pull-ups')+'<main><div class="eyebrow">Mål · 10 sammenhængende</div><h1>Pull-ups</h1><p>Vælg det antal pull-ups, du kan tage uden hjælp med håndfladerne væk fra dig. Valget ændrer de foreslåede sæt i centeret, indtil appen lukkes.</p>'+
  tabs(levels.map((l,i)=>[i,l]),S.level,'level')+illustrations('a1',false)+
- '<section class="panel"><h3>Grundpas</h3><p><b>Mandag</b> · '+pulls[S.level][0]+'</p><p><b>Onsdag</b> · '+pulls[S.level][1]+'</p><p>'+chinNotes[S.level]+'</p><p>Sæt og gentagelser tilpasses den valgte uge og varighed.</p></section>'+
- '<h3>Sådan følger du fremgangen</h3><p>Brug underhåndsgreb, stræk albuerne, og få hagen over stangen uden sving. Sammenlign samme greb og samme hjælp. Tjek én frisk serie i stedet for første sæt hver 4.–6. uge, fx uge 5, 10, 16, 21 og 27. Spring over i konkurrenceuger eller ved trætte skuldre.</p><h3>I kælderen</h3><p>Lav enarmsroning med håndvægt og støtte på bænken. Brug næste centerbesøg til at øve det lodrette træk.</p></main>'+bottom();
+ '<section class="panel"><h3>Grundpas</h3><p><b>Mandag</b> · '+pulls[S.level][0]+'</p><p><b>Onsdag</b> · '+pulls[S.level][1]+'</p><p>'+pullUpNotes[S.level]+'</p><p>Sæt og gentagelser tilpasses den valgte uge og varighed.</p></section>'+
+ '<h3>Sådan følger du fremgangen</h3><p>Brug overhåndsgreb med håndfladerne væk fra dig. Start med strakte albuer, og træk hagen over stangen uden sving. Sammenlign samme greb og samme hjælp. Tjek én frisk serie i stedet for første sæt hver 4.–6. uge, fx uge 5, 10, 16, 21 og 27. Spring over i konkurrenceuger eller ved trætte skuldre.</p><h3>I kælderen</h3><p>Lav enarmsroning med håndvægt og støtte på bænken. Brug næste centerbesøg til at øve det lodrette træk.</p></main>'+bottom();
 }
 function settings(){
  return titlebar('Mere')+'<main><h1>Om træningen</h1><section class="panel"><h3>Hold skærmen tændt</h3><p>Gælder mens en øvelse er åben, og enheden understøtter funktionen.</p>'+action('wake',ico('sun')+(keepOn?'Slå fra':'Slå til'),'weekButton '+(keepOn?'on':''))+'</section>'+
@@ -134,7 +134,7 @@ async function wake(){
  try{sessionLock=await navigator.wakeLock.request('screen')}catch{keepOn=false;notify('Skærmen kunne ikke holdes tændt.');render(true)}
 }
 function render(stay=false){
- const views={home:homeScreen,list:trainingList,info:detail,exercise:detail,season,chin,more:settings};
+ const views={home:homeScreen,list:trainingList,info:detail,exercise:detail,season,pullUps,more:settings};
  app.innerHTML=views[S.mode]();
  const edge=app.querySelector('[data-act="'+(S.w===1?'prevWeek':S.w===34?'nextWeek':'')+'"]');
  if(edge)edge.disabled=true;
@@ -162,7 +162,7 @@ history.replaceState('home','');
 history.scrollRestoration='manual';
 window.addEventListener('popstate',e=>{
  if(e.state==='list')return returnList();
- S.mode=['home','season','chin','more'].includes(e.state)?e.state:'home';render();
+ S.mode=['home','season','pullUps','more'].includes(e.state)?e.state:'home';render();
 });
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-act]');if(!btn)return;

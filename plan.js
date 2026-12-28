@@ -41,12 +41,12 @@ const hyrox = [
  ['2 × 250 m','2 × 1 min.','jævnt','2 × 15 m']
 ];
 const purpose={
- a1:'Svømning · Trækstyrke og chin-ups',a2:'Cykling og løb · Benstyrke',a3:'Cykling og løb · Baglår og baller',
+ a1:'Svømning · Trækstyrke og pull-ups',a2:'Cykling og løb · Benstyrke',a3:'Cykling og løb · Baglår og baller',
  a4:'Svømning · Presstyrke i overkroppen',a5:'Løb · Lægstyrke med bøjet knæ',a6:'Svømning · Trækstyrke',
  a7:'Svømning · Ryg og skulderblade',a8:'Svømning · Skulderkontrol',a9:'Cykling · Hofte og ryg',
- a10:'Triatlon · Stabilitet i kropsstammen',b1:'HYROX · 1.000 m roning',b2:'Svømning · Trækstyrke og chin-ups',
+ a10:'Triatlon · Stabilitet i kropsstammen',b1:'HYROX · 1.000 m roning',b2:'Svømning · Trækstyrke og pull-ups',
  b3:'Svømning · Øvre ryg og skuldre',b4:'HYROX · 100 m lunges',b5:'Løb og HYROX · Styrke på ét ben',
- b6:'Triatlon · Greb og stabilitet',b7:'Løb · Balance og hoftekontrol',b8:'Chin-ups · Trækstyrke i armene',
+ b6:'Triatlon · Greb og stabilitet',b7:'Løb · Balance og hoftekontrol',b8:'Pull-ups · Trækstyrke i armene',
  b9:'Svømning · Presstyrke i overkroppen',b10:'Triatlon · Stabilitet i kropsstammen',
  step:'Løb og cykling · Benstyrke og balance',hip:'Løb og cykling · Hoftestræk'
 };
@@ -58,7 +58,7 @@ const pulls = [
  ['3 × 4–6 frie','2 × 3–5 frie'],
  ['3 × 4–6 frie','2 × 3–5 frie']
 ];
-const chinNotes = [
+const pullUpNotes = [
  'Vælg en elastik eller modvægt, så du har mindst to gode gentagelser i reserve. Når du rammer toppen af intervallet i to centerpas, så brug lidt mindre hjælp.',
  'Brug hjælp fra start, hvis første gentagelse er langsom. I et kort pas kan du tage én fri og ét sæt med hjælp.',
  'Behold to gode gentagelser i reserve. Brug hjælp, hvis du begynder at svinge.',
@@ -88,11 +88,11 @@ function presets({w,d,min}){
 const pairs = (w,d)=>d==='a'?[[1,6],[3,9]]:[[w>=14?1:4,5]];
 const other = (s,n)=>pairs(s.w,s.d).find(p=>p.includes(n))?.find(k=>k!==n);
 const routes={
- a:[['Chin-up-stang',1],['Stang eller håndvægte',2,3],['Bænk og håndvægte',4,5],['Kabelstation',6,7,8],['Lændebænk',9],['Gulv',10]],
+ a:[['Pull-up-stang',1],['Stang eller håndvægte',2,3],['Bænk og håndvægte',4,5],['Kabelstation',6,7,8],['Lændebænk',9],['Gulv',10]],
  ah:[['Rack og OL-stang',2,3],['Lændebænk',9],['Bænk og håndvægte',1,6,4,5,7],['Gulv',8,10]],
- b:[['Romaskine',1],['Chin-up-stang',2],['Kabelstation',3],['Håndvægte · gangareal',4,5,6],['Håndvægte · stående',7,8],['Gulv',9,10]],
+ b:[['Romaskine',1],['Pull-up-stang',2],['Kabelstation',3],['Håndvægte · gangareal',4,5,6],['Håndvægte · stående',7,8],['Gulv',9,10]],
  bh:[['Zwift',1],['Bænk og håndvægt',2],['Håndvægte · gangareal',4,5,6],['Håndvægte · stående',7,3,8],['Gulv',9,10]],
- bs:[['Chin-up-stang',2],['Kabelstation',3],['Kasse og bænk',1,5,4],['Håndvægte',6,7,8],['Gulv',9,10]],
+ bs:[['Pull-up-stang',2],['Kabelstation',3],['Kasse og bænk',1,5,4],['Håndvægte',6,7,8],['Gulv',9,10]],
  bsh:[['Bænk og håndvægt',2],['Håndvægte · gangareal',1,5,6],['Håndvægte · stående',7,3,8],['Gulv',4,9,10]]
 };
 function itinerary(s){
@@ -133,7 +133,7 @@ function doseFor(s,n){
  if(k==='a1'||k==='b2'){
   if(!home)qty=pulls[level][d==='a'?0:1];
   if(!home&&level===1&&d==='a'&&(min===30||w<=2||[18,22,26].includes(w)))qty='1 fri + 1 × 4–6 med hjælp';
-  if(!home)note=chinNotes[level];
+  if(!home)note=pullUpNotes[level];
  }
  if((min===30||w<=2)&&!qty.includes('+'))qty=qty.replace(/^3 ×/,'2 ×');
  if(w<=12&&light(w)&&!['a2','a3'].includes(k)){
