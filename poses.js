@@ -53,78 +53,33 @@ function illustrations(k,home){
  const key=(home&&localMovement[k])||({b2:'a1',b10:'a10'})[k]||k;
  const title=home&&exercises[k].local?exercises[k].local[0]:exercises[k].name;
  const labels=key==='bike'?['Op','Ned']:key==='b1'?['Indsats','Afslutning']:['Start','Slut'];
- const playMark='<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4Q5 2 7 3L21 11Q23 12 21 13L7 21Q5 22 5 20Z"/></svg>';
+ const zoom='<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>';
  return '<figure class="demo" data-move="'+key+'" aria-label="'+title+'">'+labels.map((label,i)=>
-  '<button type="button" data-act="enlarge:'+i+'" aria-haspopup="dialog" aria-label="Vis bevægelsen for '+title+' · '+label+'. '+movements[key][2+i]+'">'+
-  movementFrame(key,i)+'<span class="caption">'+label+playMark+'</span></button>').join('')+'</figure>';
+  '<button type="button" data-act="enlarge:'+i+'" aria-haspopup="dialog" aria-label="Forstør '+title+' · '+label+'. '+movements[key][2+i]+'">'+
+  movementFrame(key,i)+'<span class="caption">'+label+zoom+'</span></button>').join('')+'</figure>';
 }
 function enlarge(figure,phase){
  const key=figure.dataset.move;
- const labels=['Animation',...Array.from(figure.querySelectorAll('.caption'),el=>el.textContent)];
+ const labels=Array.from(figure.querySelectorAll('.caption'),el=>el.textContent);
  const dialog=document.createElement('dialog');
  dialog.className='movement';
  dialog.setAttribute('aria-labelledby','move-title');
  dialog.innerHTML='<div class="row"><h2 id="move-title">'+figure.getAttribute('aria-label')+'</h2><form method="dialog"><button class="icon" aria-label="Luk">'+ico('close')+'</button></form></div>'+
-  '<div class="largePose"><canvas width="720" height="608" role="img" aria-labelledby="move-title" aria-describedby="instruction"></canvas><div class="still"></div>'+
-  '<div class="playback"><button type="button" class="playSwitch"></button><input type="range" min="0" max="1000" value="0" aria-label="Position i bevægelsen"><button type="button" class="speed" aria-label="Halv hastighed" aria-pressed="false">1×</button></div></div>'+
-  '<div class="tabs">'+labels.map(label=>'<button type="button">'+label+'</button>').join('')+'</div><p id="instruction" aria-live="polite"></p>';
- const buttons=dialog.querySelectorAll('.tabs button'),canvas=dialog.querySelector('canvas');
- const player=dialog.querySelector('.playback'),toggle=player.querySelector('.playSwitch');
- const still=dialog.querySelector('.still'),slider=player.querySelector('input'),speed=player.querySelector('.speed');
- const duration=(exerciseMotion.seconds[key]||4.4)*1000;
- let frame=0,position=0,last=0,playing=false,rate=1;
- function paint(){
-  exerciseMotion.draw(canvas,key,position);
-  slider.value=Math.round(position*1000);
-  slider.setAttribute('aria-valuetext',Math.round(position*100)+' %');
- }
- function tick(now){
-  if(!dialog.open||!playing)return;
-  if(last)position=(position+Math.min(now-last,80)*rate/duration)%1;
-  last=now;paint();
-  frame=requestAnimationFrame(tick);
- }
- function play(enabled){
-  cancelAnimationFrame(frame);
-  playing=enabled;
-  toggle.setAttribute('aria-label',enabled?'Pause':'Afspil');
-  toggle.innerHTML=enabled?'<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/></svg>':ico('play');
-  if(enabled){last=0;frame=requestAnimationFrame(tick)}
- }
- let requested;
+  '<div class="largePose"></div><div class="tabs">'+labels.map(label=>'<button type="button">'+label+'</button>').join('')+'</div><p aria-live="polite"></p>';
+ const buttons=dialog.querySelectorAll('.tabs button');
  function show(i){
-  requested=i;
-  // Keep the illustration visible until the character asset has decoded.
-  if(i===0&&!exerciseMotion.available)i=phase+1;
-  canvas.hidden=player.hidden=i!==0;
-  still.hidden=i===0;
-  still.innerHTML=i?movementFrame(key,i-1):'';
-  dialog.querySelector('p').textContent=i?movements[key][1+i]:exerciseMotion.notes[key];
+  dialog.querySelector('.largePose').innerHTML=movementFrame(key,i);
+  dialog.querySelector('p').textContent=movements[key][2+i];
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-  if(!i)paint();
-  play(!i);
  }
  buttons.forEach((b,i)=>b.onclick=()=>show(i));
- toggle.onclick=()=>play(!playing);
- speed.onclick=()=>{
-  rate=rate===1 ? .5 : 1;
-  speed.textContent=rate===1?'1×':'0,5×';
-  speed.setAttribute('aria-pressed',rate!==1);
- };
- slider.onpointerdown=()=>play(false);
- slider.oninput=()=>{play(false);position=Number(slider.value)/1000;paint()};
- dialog.onclose=()=>{cancelAnimationFrame(frame);dialog.remove()};
+ dialog.onclose=()=>dialog.remove();
  dialog.onclick=e=>{
   if(e.target!==dialog)return;
   const r=dialog.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
  };
  document.body.append(dialog);
- show(matchMedia('(prefers-reduced-motion: reduce)').matches?phase+1:0);
+ show(phase);
  dialog.showModal();
- if(!exerciseMotion.available)exerciseMotion.ready.then(ok=>{
-  if(!dialog.open)return;
-  if(!ok){buttons[0].disabled=true;buttons[0].textContent='Utilgængelig';return}
-  if(requested===0)show(0);
- });
 }

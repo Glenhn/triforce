@@ -1,6 +1,6 @@
-const VERSION='triforce-2027-v5';
-const saved = ['./','index.html','manifest.webmanifest','style.css','app.js','exercises.js','plan.js','motion.js','poses.js',
-  'assets/icon-192.png','assets/icon-512.png','assets/training.png','assets/athlete.png','assets/BarlowCondensed-Bold.ttf','assets/OFL.txt',
+const VERSION='triforce-2027-v6';
+const saved = ['./','index.html','manifest.webmanifest','style.css','app.js','exercises.js','plan.js','poses.js',
+  'assets/icon-192.png','assets/icon-512.png','assets/training.png','assets/BarlowCondensed-Bold.ttf','assets/OFL.txt',
   ...Array.from({length:9},(_,i)=>'assets/pose-'+(i+1)+'.jpg')];
 const namePrefix='triforce@'+self.registration.scope+'#';
 const cacheName=namePrefix+VERSION;
