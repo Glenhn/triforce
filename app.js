@@ -80,13 +80,13 @@ function detail(){
  return '<header class="sub">'+icon+'<strong>'+days[S.d]+' · '+(S.home?'Kælder':'Center')+'</strong>'+action('wake',ico('sun'),'icon '+(keepOn?'on':''),'aria-label="Hold skærmen tændt" aria-pressed="'+keepOn+'"')+'</header>'+
  '<main class="details">'+(preview?'':'<div class="steps">'+items.map((e,j)=>'<i class="'+(j<=i?'lit':'')+'"></i>').join('')+'</div>')+
  '<div class="eyebrow">'+(preview?'Øvelse '+pad(c.n):pad(i+1)+' / '+pad(items.length))+' · '+c.station+'</div><h1>'+c.name+'</h1><p>'+c.en+'</p>'+
- illustrations(c.k,S.home,S.level)+
+ illustrations(c.k,S.home)+
  '<div class="metrics"><div><small>'+(/^(b1|b4)$/.test(c.k)?'Distance / tid':'Sæt × gentagelser')+'</small><b>'+c.qty+'</b></div><div><small>Pause</small><b>'+c.rest+'</b></div></div>'+
  (c.note?note(c.note):'')+
  '<h3>Teknik</h3><ul>'+tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+
  '<p class="purpose">'+purpose[c.k]+'</p>'+
  (!S.home?'<details><summary>Optaget udstyr</summary><p>'+c.alt+'</p></details>':'')+
- '<details><summary>'+(S.home?'I centeret':'Hjemme i kælderen')+'</summary><p>'+(S.home?c.cue:c.home)+'</p>'+illustrations(c.k,!S.home,S.level)+'</details>'+
+ '<details><summary>'+(S.home?'I centeret':'Hjemme i kælderen')+'</summary><p>'+(S.home?c.cue:c.home)+'</p>'+illustrations(c.k,!S.home)+'</details>'+
  '<details><summary>Belastning</summary><p>'+guidance(S.w)+'</p></details></main>'+
  '<div class="dock">'+(preview?(isSpecial(S.w,S.d)?action('list','Tilbage til passet','primary'):action('choose:'+c.n,c.active?'Fjern fra passet':swap?.active?'Erstat '+swap.name.toLowerCase():'Føj til passet','primary')):action('backEx',ico('left'),'icon','aria-label="Forrige øvelse" '+(i===0?'disabled':''))+action('nextEx',(i===items.length-1?'Afslut pas':'Næste øvelse')+ico('arrow'),'primary'))+'</div>';
 }
@@ -97,7 +97,7 @@ function season(){
 }
 function chin(){
  return titlebar('Chin-ups')+'<main><div class="eyebrow">Mål · 10 sammenhængende</div><h1>Chin-ups</h1><p>Vælg det antal rene gentagelser, du kan tage nu. Valget ændrer de foreslåede sæt i centeret, indtil appen lukkes.</p>'+
- tabs(levels.map((l,i)=>[i,l]),S.level,'level')+illustrations('a1',false,S.level)+
+ tabs(levels.map((l,i)=>[i,l]),S.level,'level')+illustrations('a1',false)+
  '<section class="panel"><h3>Grundpas</h3><p><b>Mandag</b> · '+pulls[S.level][0]+'</p><p><b>Onsdag</b> · '+pulls[S.level][1]+'</p><p>'+chinNotes[S.level]+'</p><p>Sæt og gentagelser tilpasses den valgte uge og varighed.</p></section>'+
  '<h3>Sådan følger du fremgangen</h3><p>Brug underhåndsgreb, stræk albuerne, og få hagen over stangen uden sving. Sammenlign samme greb og samme hjælp. Tjek én frisk serie i stedet for første sæt hver 4.–6. uge, fx uge 5, 10, 16, 21 og 27. Spring over i konkurrenceuger eller ved trætte skuldre.</p><h3>I kælderen</h3><p>Lav enarmsroning med håndvægt og støtte på bænken. Brug næste centerbesøg til at øve det lodrette træk.</p></main>'+bottom();
 }
@@ -169,6 +169,7 @@ document.addEventListener('click',e=>{
  const [a,v]=btn.dataset.act.split(':'),n=Number(v);
  if(sheet.open)sheet.close();
  switch(a){
+  case 'enlarge':return enlarge(btn.closest('.demo'),n);
   case 'weeks':return chooseWeek();
   case 'close':return;
   case 'week':case 'auto':case 'prevWeek':case 'nextWeek':

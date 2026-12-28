@@ -42,6 +42,7 @@ TRIFORCE er en dansk webapp med to ugentlige styrkepas til triatlon og HYROX. V�
 1. Vælg træningssted, varighed og derefter **Mandag** eller **Onsdag**. Appen følger datoen. Tryk på ugeknappen for at vælge en anden uge.
 2. Tilpas passet med **+** og **⇄**. Er udstyret optaget, kan du trykke på øvelsens navn og åbne **Optaget udstyr** for at finde et alternativ.
 3. Tryk på **Start træning**. Du får vist én øvelse ad gangen med illustration, sæt, gentagelser og pause. Solikonet kan holde skærmen tændt, hvis telefonen understøtter det.
+4. Tryk på et af de to billeder for at se det i stor størrelse. Skift mellem positionerne under billedet for at se, hvad du skal gøre i hvert trin.
 
 Under **Sæson** kan du se alle 34 uger fra 28. december 2026 til 22. august 2027. Under **Chin-ups** vælger du dit nuværende niveau og får forslag til sæt og gentagelser på vejen mod ti sammenhængende kropshævninger.
 
