@@ -71,8 +71,17 @@ nav [aria-current=page]{color:var(--orange)}
 .movement h2{font-size:1.55rem}
 .movement .row{justify-content:space-between;gap:10px}
 .largePose{max-width:55dvh;margin:12px auto 0;border-radius:12px;overflow:hidden}
+.movement [hidden]{display:none}
+.movement canvas{display:block;width:100%;height:auto;background:#fbf6ef}
+.playback{display:flex;align-items:center;gap:12px;padding:7px 10px;background:#101112}
+.playback input{flex:1;min-width:0;height:40px;margin:0;accent-color:var(--orange);cursor:pointer;touch-action:pan-y}
+.playSwitch,.speed{width:44px;min-height:44px;font-size:.88rem}
+.playSwitch{color:#15110e;background:var(--orange);border-radius:50%}
+.speed{background:var(--panel)}
+.speed[aria-pressed=true]{color:var(--orange)}
 .movement .tabs{margin:12px 0 8px;background:var(--bg)}
-.movement .tabs button{min-height:44px}
+.movement .tabs button{min-height:44px;font-size:clamp(.72rem,3.35vw,.9rem)}
+.movement .tabs button:first-child{flex:1.26}
 .movement p{margin:0 4px 4px;color:var(--solid);min-height:4.56em}
 @media(max-height:520px) and (orientation:landscape){
  .movement[open]{display:grid;grid-template-columns:min(42vw,76dvh) 1fr;column-gap:16px;align-items:start;max-width:min(96vw,850px)}
