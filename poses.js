@@ -91,7 +91,11 @@ function enlarge(figure,phase){
   toggle.innerHTML=enabled?'<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/></svg>':ico('play');
   if(enabled){last=0;frame=requestAnimationFrame(tick)}
  }
+ let requested;
  function show(i){
+  requested=i;
+  // Keep the illustration visible until the character asset has decoded.
+  if(i===0&&!exerciseMotion.available)i=phase+1;
   canvas.hidden=player.hidden=i!==0;
   still.hidden=i===0;
   still.innerHTML=i?movementFrame(key,i-1):'';
@@ -118,4 +122,9 @@ function enlarge(figure,phase){
  document.body.append(dialog);
  show(matchMedia('(prefers-reduced-motion: reduce)').matches?phase+1:0);
  dialog.showModal();
+ if(!exerciseMotion.available)exerciseMotion.ready.then(ok=>{
+  if(!dialog.open)return;
+  if(!ok){buttons[0].disabled=true;buttons[0].textContent='Utilgængelig';return}
+  if(requested===0)show(0);
+ });
 }
