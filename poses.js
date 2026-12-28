@@ -49,6 +49,46 @@ function movementFrame(key,phase){
  const style='aspect-ratio:'+width+'/'+h+';background-size:'+(102400/width)+'% auto;background-position:'+phase*100+'% '+(100*y/(1536-h))+'%';
  return '<span class="pose plate'+id+'" style="'+style+'" aria-hidden="true"></span>';
 }
+// Shared with the close-up view. Use the actual movement key after home substitutions.
+// Each entry contains the YouTube ID, channel and optional variation.
+const techniqueVideos={
+ a1:[['B_VkNQS5YLs','NASM','Med elastik'],['HRV5YKKaeVw','CrossFit','Uden hjælp']],
+ a2:[['CkFzgR55gho','Physique Development','Håndvægt'],['JaVxihbcRZY','Maxer','Vægtstang']],
+ a3:[['sNOfE5t66PI','Maxer','Vægtstang'],['aa57T45iFSE','NASM','Håndvægte']],
+ a4:[['fws39Shnst8','Maxer']],
+ a5:[['FjVKNpemnEg','TruestarHealth']],
+ a6:[['7JnP8dFbS14','PureGym']],
+ a7:[['9YKOeV6bL4Y','Maxer']],
+ a8:[['4npiuPrneHE','Optimal Movement']],
+ a9:[['osj4gCzJuVI','Fitonomy']],
+ a10:[['31MyQr0zSwU','Prehabtrening']],
+ b1:[['4zWu1yuJ0_g','Concept2']],
+ b3:[['sVqNwq2w28o','Bodylab']],
+ b4:[['I_rMQRrwseI','Live Lean TV','Håndvægte'],['AVSKV8A6BtI','Jacob Price','HYROX-sandsæk']],
+ b5:[['xrPteyQLGAo','PureGym']],
+ b6:[['TRfKUA6JCmo','Bulletproof Mindset']],
+ b7:[['Iok3nSFXLUU','The Barbell Physio']],
+ b8:[['B4RznoFvTl4','PureGym']],
+ b9:[['T0Y3OBF1bNI','PureGym']],
+ step:[['3M44CS_O00U','Live Lean TV']],
+ hip:[['7XuNzi5rcj4','PureGym']],
+ one:[['CG5mo-UAz8Q','Prehabtrening']],
+ pullover:[['KMHZQBfMGS8','Fitway']],
+ rotate:[['OeYz3YXDQps','DNA Physical Therapy']],
+ bike:[['PAHRvcOCSU4','GCN']],
+ fly:[['4Xr7bKE_fxE','Buff Dudes']],
+ split:[['yAsy-VHC9VM','Live Lean TV']],
+ bridge:[['cruqsnAyU6A','PureGym']]
+};
+function videoLinks(key,title){
+ const icon='<svg aria-hidden="true" width="23" height="17" viewBox="0 0 24 17"><rect width="24" height="17" rx="5" fill="#ed2026"/><path d="M10 4.5L17 8.5 10 12.5Z" fill="#fff"/></svg>';
+ return '<div class="videos">'+techniqueVideos[key].map(([id,channel,variant])=>{
+  const label=variant||'Se teknik på YouTube';
+  const accessible=title+(variant?' · '+variant:'')+' · Se teknik på YouTube · '+channel+' (åbner separat)';
+  return '<a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener noreferrer" aria-label="'+accessible+'">'+
+   icon+'<span>'+label+'<small>'+channel+'</small></span></a>';
+ }).join('')+'</div>';
+}
 function illustrations(k,home){
  const key=(home&&localMovement[k])||({b2:'a1',b10:'a10'})[k]||k;
  const title=home&&exercises[k].local?exercises[k].local[0]:exercises[k].name;
@@ -56,7 +96,7 @@ function illustrations(k,home){
  const zoom='<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>';
  return '<figure class="demo" data-move="'+key+'" aria-label="'+title+'">'+labels.map((label,i)=>
   '<button type="button" data-act="enlarge:'+i+'" aria-haspopup="dialog" aria-label="Forstør '+title+' · '+label+'. '+movements[key][2+i]+'">'+
-  movementFrame(key,i)+'<span class="caption">'+label+zoom+'</span></button>').join('')+'</figure>';
+  movementFrame(key,i)+'<span class="caption">'+label+zoom+'</span></button>').join('')+'</figure>'+videoLinks(key,title);
 }
 function enlarge(figure,phase){
  const key=figure.dataset.move;
@@ -65,7 +105,7 @@ function enlarge(figure,phase){
  dialog.className='movement';
  dialog.setAttribute('aria-labelledby','move-title');
  dialog.innerHTML='<div class="row"><h2 id="move-title">'+figure.getAttribute('aria-label')+'</h2><form method="dialog"><button class="icon" aria-label="Luk">'+ico('close')+'</button></form></div>'+
-  '<div class="largePose"></div><div class="tabs">'+labels.map(label=>'<button type="button">'+label+'</button>').join('')+'</div><p aria-live="polite"></p>';
+  '<div class="largePose"></div><div class="tabs">'+labels.map(label=>'<button type="button">'+label+'</button>').join('')+'</div><p aria-live="polite"></p>'+videoLinks(key,figure.getAttribute('aria-label'));
  const buttons=dialog.querySelectorAll('.tabs button');
  function show(i){
   dialog.querySelector('.largePose').innerHTML=movementFrame(key,i);
