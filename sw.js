@@ -1,4 +1,4 @@
-const VERSION='triforce-2027-v7';
+const VERSION='triforce-2027-v8';
 const saved = ['./','index.html','manifest.webmanifest','style.css','app.js','exercises.js','plan.js','poses.js',
   'assets/icon-192.png','assets/icon-512.png','assets/training.png','assets/BarlowCondensed-Bold.ttf','assets/OFL.txt',
   ...Array.from({length:9},(_,i)=>'assets/pose-'+(i+1)+'.jpg')];

@@ -5,7 +5,13 @@ const today = () => {
   const d = new Date();
   return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
 };
-const currentWeek = () => Math.min(34,Math.max(1,1+Math.floor((today()-START)/(7*DAY))));
+const currentWeek = (day=today()) => Math.min(34,Math.max(1,1+Math.floor((day-START)/(7*DAY))));
+const inSeason = day => day>=START && day<START+34*7*DAY;
+// Planen indekseres fra 1. ISO-ugen følger årets torsdage, også hen over nytår.
+function calendarWeek(w){
+ const thursday=dateAt(w,3);
+ return 1+Math.floor((thursday-Date.UTC(thursday.getUTCFullYear(),0,1))/(7*DAY));
+}
 const phases = [
   [1,4,'Grundstyrke','Lær bevægelserne, og hold teknikken stabil.'],
   [5,8,'Styrke og progression','Løft lidt tungere, når benene også er klar dagen efter.'],

@@ -17,12 +17,13 @@ const action=(a,html,cl='',attrs='')=>'<button type="button" class="'+cl+'" data
 const iconBtn=(a,k,title)=>action(a,ico(k),'icon','aria-label="'+title+'"');
 const tabs=(items,value,verb,cl='')=>'<div class="tabs '+cl+'">'+items.map(([id,label])=>action(verb+':'+id,label,'','aria-pressed="'+(value===id)+'"')).join('')+'</div>';
 const brand='<div class="brand"><svg width="38" height="32" viewBox="14 17 64 59" aria-hidden="true"><path fill="currentColor" d="M15 73 46 20H57L26 73ZM34 73 54 39 60 49 46 73ZM54 73 64 56 74 73Z"/></svg>TRIFORCE</div>';
-const state={w:currentWeek(),d:'a',min:currentWeek()>=27?30:45,home:false,level:0,selected:null,mode:'home',n:0,manual:false};
-const S=state;
+let displayedDay=today();
+const initialWeek=currentWeek(displayedDay);
+const S={w:initialWeek,d:'a',min:initialWeek>=27?30:45,home:false,level:0,selected:null,mode:'home',n:0};
 let sessionLock=null,keepOn=false;
 const days={a:'Mandag',b:'Onsdag'};
 const title=d=>d==='a'?'Styrke & stabilitet':S.w>=14?'Triatlon & styrke':'HYROX & styrke';
-const weekButton=()=>action('weeks',ico('calendar')+'Uge '+S.w+ico('down'),'weekButton','aria-haspopup="dialog"');
+const weekButton=()=>action('weeks',ico('calendar')+'Uge '+calendarWeek(S.w)+ico('down'),'weekButton','aria-haspopup="dialog"');
 const quick=()=>'<div class="quick">'+tabs([[0,ico('gym')+'Center'],[1,ico('home')+'Kælder']],+S.home,'venue','place')+tabs([30,45,60].map(n=>[n,n+'<span class="sr"> minutter</span>']),S.min,'duration','minutes')+'</div>';
 const note=t=>'<div class="notice">'+t+'</div>';
 const titlebar=(t,a='home')=>'<header class="sub">'+iconBtn(a,'left','Tilbage')+'<strong>'+t+'</strong>'+weekButton()+'</header>';
@@ -44,7 +45,8 @@ function dayCard(d){
 function homeScreen(){
  const w=S.w,p=phase(w);
  return '<header>'+brand+weekButton()+'</header><main><div class="headline"><div><div class="eyebrow">'+weekDates(w)+'</div><h1>Ugens træning</h1></div><div class="arrows">'+iconBtn('prevWeek','left','Forrige uge')+iconBtn('nextWeek','right','Næste uge')+'</div></div>'+
- (S.manual?action('auto','Tilbage til aktuel uge · '+currentWeek(),'link'):'')+
+ (w!==currentWeek()?action('auto','Tilbage til uge '+calendarWeek(currentWeek()),'link'):
+  inSeason(displayedDay)?'':note(displayedDay<START?'Sæsonen starter 28. december 2026. Du ser den første uge.':'Sæsonen sluttede 22. august 2027. Du ser den sidste uge.'))+
  (w===34?'':quick())+
  (isSpecial(w,'a')||isSpecial(w,'b')||light(w)?note(guidance(w)):'')+
  '<div class="photos">'+dayCard('a')+dayCard('b')+'</div>'+
@@ -62,7 +64,7 @@ function trainingList(){
    action('info:'+c.n,'<div><strong>'+c.name+'</strong><small>'+caption+'</small></div><span>'+c.time+'</span>'+ico('right'),'open')+'</div>';
  }).join('');
  const hint=special||light(S.w)?guidance(S.w):'Vælg med + eller byt med ⇄. Tryk på navnet for at se teknikken.';
- return titlebar(days[S.d])+'<main><div class="eyebrow">'+formatDate(dateAt(S.w,S.d==='a'?0:2))+' · Uge '+S.w+'</div><h1>'+title(S.d)+'</h1>'+
+ return titlebar(days[S.d])+'<main><div class="eyebrow">'+formatDate(dateAt(S.w,S.d==='a'?0:2))+' · Uge '+calendarWeek(S.w)+'</div><h1>'+title(S.d)+'</h1>'+
  (items.length?(special?tabs([[0,'Center'],[1,'Kælder']],+S.home,'venue'):quick()):'')+
  note(hint)+(items.length&&!special?'<div class="row"><b>'+active.length+' af '+items.length+' valgt</b>'+action('reset','Nulstil valg','link')+'</div>':'')+out+
  (!items.length?action('home','Tilbage til træning','primary'):'')+'</main>'+
@@ -99,7 +101,7 @@ function pullUps(){
  return titlebar('Pull-ups')+'<main><div class="eyebrow">Mål · 10 sammenhængende</div><h1>Pull-ups</h1><p>Vælg det antal pull-ups, du kan tage uden hjælp med håndfladerne væk fra dig. Valget ændrer de foreslåede sæt i centeret, indtil appen lukkes.</p>'+
  tabs(levels.map((l,i)=>[i,l]),S.level,'level')+illustrations('a1',false)+
  '<section class="panel"><h3>Grundpas</h3><p><b>Mandag</b> · '+pulls[S.level][0]+'</p><p><b>Onsdag</b> · '+pulls[S.level][1]+'</p><p>'+pullUpNotes[S.level]+'</p><p>Sæt og gentagelser tilpasses den valgte uge og varighed.</p></section>'+
- '<h3>Sådan følger du fremgangen</h3><p>Brug overhåndsgreb med håndfladerne væk fra dig. Start med strakte albuer, og træk hagen over stangen uden sving. Sammenlign samme greb og samme hjælp. Tjek én frisk serie i stedet for første sæt hver 4.–6. uge, fx uge 5, 10, 16, 21 og 27. Spring over i konkurrenceuger eller ved trætte skuldre.</p><h3>I kælderen</h3><p>Lav enarmsroning med håndvægt og støtte på bænken. Brug næste centerbesøg til at øve det lodrette træk.</p></main>'+bottom();
+ '<h3>Sådan følger du fremgangen</h3><p>Brug overhåndsgreb med håndfladerne væk fra dig. Start med strakte albuer, og træk hagen over stangen uden sving. Sammenlign samme greb og samme hjælp. Tjek én frisk serie i stedet for første sæt hver 4.–6. uge, fx uge '+new Intl.ListFormat('da-DK').format([5,10,16,21,27].map(w=>String(calendarWeek(w))))+'. Spring over i konkurrenceuger eller ved trætte skuldre.</p><h3>I kælderen</h3><p>Lav enarmsroning med håndvægt og støtte på bænken. Brug næste centerbesøg til at øve det lodrette træk.</p></main>'+bottom();
 }
 function settings(){
  return titlebar('Mere')+'<main><h1>Om træningen</h1><section class="panel"><h3>Hold skærmen tændt</h3><p>Gælder mens en øvelse er åben, og enheden understøtter funktionen.</p>'+action('wake',ico('sun')+(keepOn?'Slå fra':'Slå til'),'weekButton '+(keepOn?'on':''))+'</section>'+
@@ -108,12 +110,16 @@ function settings(){
  '<h3>Travl eller træt?</h3><p>Hvis klubløbet eller cykelintervallerne lider, så fjern ét bensæt eller en fjerdedel af distancen i lunges. Drop et tilvalg før du forkorter pauserne. Ved tunge skuldre i vandet kan du fjerne et sæt træk og pres.</p><p>Genoptag seneste vellykkede dosis efter en pause. Hold fast i nedtrapningen. Stop ved smerter, der ændrer bevægelsen, og få vedvarende gener vurderet.</p><h3>Privatliv</h3><p>Valgene lever kun i den åbne app. Ingen konto, træningslog, analyseværktøjer eller Garmin-forbindelse. Offlinefunktionen gemmer appens filer på enheden.</p><p>TRIFORCE · 2027 · <a href="assets/OFL.txt">Skrifttypelicens</a></p></main>'+bottom();
 }
 function weekPills(a,b){
- return Array.from({length:b-a+1},(_,i)=>action('week:'+(a+i),a+i,'','aria-label="Uge '+(a+i)+'" aria-pressed="'+(a+i===S.w)+'"')).join('');
+ const active=inSeason(displayedDay)?currentWeek(displayedDay):null;
+ return Array.from({length:b-a+1},(_,i)=>{
+  const w=a+i,label=calendarWeek(w);
+  return action('week:'+w,label,'','aria-label="Uge '+label+'" aria-pressed="'+(w===S.w)+'"'+(w===active?' aria-current="date"':''));
+ }).join('');
 }
 function chooseWeek(){
- sheet.innerHTML='<div class="row"><h2>Vælg uge</h2>'+iconBtn('close','close','Luk')+'</div>'+action('auto','Følg datoen · uge '+currentWeek(),'link')+
+ sheet.innerHTML='<div class="row"><h2>Vælg uge</h2>'+iconBtn('close','close','Luk')+'</div>'+action('auto',(inSeason(displayedDay)?'Følg datoen · uge ':'Gå til uge ')+calendarWeek(currentWeek()),'link')+
  phases.map(([a,b,title])=>'<h3>'+title+'</h3><small>'+formatDate(dateAt(a))+' – '+formatDate(dateAt(b,6))+'</small><div class="weeks">'+weekPills(a,b)+'</div>').join('');
- sheet.showModal();
+ if(!sheet.open)sheet.showModal();
  sheet.querySelector('[aria-pressed=true]').scrollIntoView({block:'center'});
 }
 let offline=false;
@@ -134,6 +140,13 @@ async function wake(){
  try{sessionLock=await navigator.wakeLock.request('screen')}catch{keepOn=false;notify('Skærmen kunne ikke holdes tændt.');render(true)}
 }
 function render(stay=false){
+ // Behold et igangværende pas, indtil brugeren vender tilbage til oversigten.
+ const day=today();
+ if(day!==displayedDay&&!['exercise','info'].includes(S.mode)){
+  displayedDay=day;
+  if(S.w!==currentWeek(day))setWeek(currentWeek(day));
+  if(sheet.open)chooseWeek();
+ }
  const views={home:homeScreen,list:trainingList,info:detail,exercise:detail,season,pullUps,more:settings};
  app.innerHTML=views[S.mode]();
  const edge=app.querySelector('[data-act="'+(S.w===1?'prevWeek':S.w===34?'nextWeek':'')+'"]');
@@ -141,8 +154,8 @@ function render(stay=false){
  if(!stay)window.scrollTo(0,0);
  wake();
 }
-function setWeek(w,manual){
- S.manual=manual;S.w=Math.min(34,Math.max(1,w));S.min=S.w>=27?30:45;S.selected=null;
+function setWeek(w){
+ S.w=Math.min(34,Math.max(1,w));S.min=S.w>=27?30:45;S.selected=null;
 }
 function toggle(n){
  let set=new Set(S.selected||presets(S));
@@ -173,7 +186,7 @@ document.addEventListener('click',e=>{
   case 'weeks':return chooseWeek();
   case 'close':return;
   case 'week':case 'auto':case 'prevWeek':case 'nextWeek':
-   setWeek(a==='auto'?currentWeek():a==='week'?n:S.w+(a==='nextWeek'?1:-1),a!=='auto');
+   setWeek(a==='auto'?currentWeek():a==='week'?n:S.w+(a==='nextWeek'?1:-1));
    if(S.mode==='season')return go('home',true);
    break;
   case 'venue':S.home=!!n;break;
@@ -199,11 +212,12 @@ document.addEventListener('click',e=>{
  }
  render();
 });
-document.addEventListener('visibilitychange',()=>{
- if(!S.manual&&!document.hidden&&currentWeek()!==S.w&&!['exercise','info'].includes(S.mode)){
-  setWeek(currentWeek(),false);render();
- }else wake();
-});
+function resume(){
+ if(!document.hidden&&today()!==displayedDay&&!['exercise','info'].includes(S.mode))render();
+ else wake();
+}
+document.addEventListener('visibilitychange',resume);
+window.addEventListener('pageshow',resume);
 render();
 if('serviceWorker' in navigator&&['http:','https:'].includes(location.protocol)){
  let retry,revision=0;
