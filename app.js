@@ -16,7 +16,7 @@ const ico=k=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke
 const action=(a,html,cl='',attrs='')=>'<button type="button" class="'+cl+'" data-act="'+a+'" '+attrs+'>'+html+'</button>';
 const iconBtn=(a,k,title)=>action(a,ico(k),'icon','aria-label="'+title+'"');
 const tabs=(items,value,verb,cl='')=>'<div class="tabs '+cl+'">'+items.map(([id,label])=>action(verb+':'+id,label,'','aria-pressed="'+(value===id)+'"')).join('')+'</div>';
-const brand='<div class="brand"><svg width="38" height="32" viewBox="14 17 64 59" aria-hidden="true"><path fill="currentColor" d="M15 73 46 20H57L26 73ZM34 73 54 39 60 49 46 73ZM54 73 64 56 74 73Z"/></svg>TRIFORCE</div>';
+const brand='<div class="brand"><svg width="38" height="32" viewBox="14 17 64 59" aria-hidden="true"><path fill="var(--cyan)" d="M15 73 46 20H57L26 73Z"/><path fill="var(--coral)" d="M34 73 54 39 60 49 46 73Z"/><path fill="var(--gold)" d="M54 73 64 56 74 73Z"/></svg>TRIFORCE</div>';
 let displayedDay=today();
 const initialWeek=currentWeek(displayedDay);
 const S={w:initialWeek,d:'a',min:initialWeek>=27?30:45,home:false,level:0,selected:null,mode:'home',n:0};
